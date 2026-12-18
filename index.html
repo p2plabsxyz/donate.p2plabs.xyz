@@ -1,73 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Donate to the Distributed Press with Cryptocurrency">
-  <link rel="icon" type="image/png" href="./static/favicon-96x96.png" sizes="96x96">
-  <link rel="icon" type="image/png" href="./static/favicon-32x32.png" sizes="32x32">
-  <title>Distributed Press Uncensorable Donation Page</title>
-  <style>
-    @import url('./static/styles.css');
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site's own files load: no other server sees a visit. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Donate to P2P Labs with Bitcoin, Ethereum, USDC, USDT or Filecoin.">
+  <title>Donate to P2P Labs with Cryptocurrency</title>
+  <link rel="icon" type="image/png" href="./static/logo.png">
+  <link rel="stylesheet" href="./static/styles.css">
 </head>
 <body>
-  <div id="container">
-    <header>
-      <h1>Donate to the Distributed Press with Cryptocurrency</h1>
-    </header>
+  <header class="site">
+    <a class="brand" href="https://p2plabs.xyz" rel="noopener noreferrer">
+      <img src="./static/logo.png" width="36" height="36" alt="P2P Labs logo">
+      <code>P2P Labs</code>
+    </a>
+  </header>
 
-    <section id="donation-form">
-      <div>
-        <label for="amount">Donation Amount:</label>
-        <input type="number" id="amount" placeholder="Enter amount" step="any" min="0" />
-      </div>
-      <div>
-        <label for="currency">Currency:</label>
-        <select id="currency">
-          <option value="ETH">ETH</option>
-          <option value="USDT">USDT (Ethereum Mainnet)</option>
-          <option value="USDT_OP">USDT (Optimism)</option>
-          <option value="USDT_ARB">USDT (Arbitrum)</option>
-          <option value="OP">OP (Optimism)</option>
-          <option value="ARB">ARB (Arbitrum)</option>
-        </select>
-      </div>
-      <div>
-        <button id="connectWallet">Connect Wallet</button>
-        <button id="donateButton" disabled>Donate</button>
+  <main>
+    <h1>Donate to P2P Labs with Cryptocurrency</h1>
+    <p class="intro">All the software we develop is open source and for the public benefit. If you use <a href="https://peersky.p2plabs.xyz" rel="noopener noreferrer">PeerSky</a> or related technologies and find them useful, please consider donating. 💙</p>
+
+    <section class="coin" aria-labelledby="name-bitcoin">
+      <img class="qr" src="./static/qr/bitcoin.svg" width="120" height="120" alt="QR code of the BTC address">
+      <div class="details">
+        <h2 id="name-bitcoin">Bitcoin <span class="ticker">(BTC)</span></h2>
+        <p class="network">Bitcoin network</p>
+        <div class="field">
+          <code class="address" id="address-bitcoin">bc1qd5pw3mmf9gadmhyj372natn4ydc96vz6j69rk5</code>
+          <button type="button" class="copy" data-copy="address-bitcoin" aria-label="Copy the BTC address" hidden>Copy</button>
+        </div>
       </div>
     </section>
 
-    <section id="status"></section>
+    <section class="coin" aria-labelledby="name-ethereum">
+      <img class="qr" src="./static/qr/ethereum.svg" width="120" height="120" alt="QR code of the ETH address">
+      <div class="details">
+        <h2 id="name-ethereum">Ethereum <span class="ticker">(ETH)</span></h2>
+        <p class="network">Ethereum mainnet</p>
+        <div class="field">
+          <code class="address" id="address-ethereum">0x4175D9e207d46bf07aC03F8157da4fFe20054Edf</code>
+          <button type="button" class="copy" data-copy="address-ethereum" aria-label="Copy the ETH address" hidden>Copy</button>
+        </div>
+      </div>
+    </section>
 
-    <section id="qrCode">
-      <div id="qrCodeContainer"></div>
+    <section class="coin" aria-labelledby="name-usdc">
+      <img class="qr" src="./static/qr/usdc.svg" width="120" height="120" alt="QR code of the USDC address">
+      <div class="details">
+        <h2 id="name-usdc">USD Coin <span class="ticker">(USDC)</span></h2>
+        <p class="network">ERC-20 on Ethereum mainnet</p>
+        <div class="field">
+          <code class="address" id="address-usdc">0x4175D9e207d46bf07aC03F8157da4fFe20054Edf</code>
+          <button type="button" class="copy" data-copy="address-usdc" aria-label="Copy the USDC address" hidden>Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="coin" aria-labelledby="name-usdt">
+      <img class="qr" src="./static/qr/usdt.svg" width="120" height="120" alt="QR code of the USDT address">
+      <div class="details">
+        <h2 id="name-usdt">Tether <span class="ticker">(USDT)</span></h2>
+        <p class="network">ERC-20 on Ethereum mainnet</p>
+        <div class="field">
+          <code class="address" id="address-usdt">0x4175D9e207d46bf07aC03F8157da4fFe20054Edf</code>
+          <button type="button" class="copy" data-copy="address-usdt" aria-label="Copy the USDT address" hidden>Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="coin" aria-labelledby="name-filecoin">
+      <img class="qr" src="./static/qr/filecoin.svg" width="120" height="120" alt="QR code of the FIL address">
+      <div class="details">
+        <h2 id="name-filecoin">Filecoin <span class="ticker">(FIL)</span></h2>
+        <p class="network">Filecoin network</p>
+        <div class="field">
+          <code class="address" id="address-filecoin">f1rkkegzx532ankfcmfhvqt46aoyksfysb57nvcxq</code>
+          <button type="button" class="copy" data-copy="address-filecoin" aria-label="Copy the FIL address" hidden>Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes">
+      <p>Please send each coin only on the network shown under its name.</p>
+      <p>If you are making a large donation, please email us at contact [at] p2plabs [dot] xyz so we can thank you publicly.</p>
     </section>
 
     <footer>
-        <div style="display: inline-block; text-align: center; margin-top: 20px; padding: 8px;">
-            <div>Powered by</div>
-            <a href="//distributed.press" target="_blank">
-              <img
-                alt="Distributed Press"
-                src="//distributed.press/img/logos/logo-distributedpress-grey.png"
-                style="width: 123px; height: auto; margin-top: 10px;"
-              />
-            </a>
-            <p>
-              <a href="//reader.distributed.press" target="_blank">Follow on ActivityPub</a> |
-              <a href="//docs.distributed.press" target="_blank">Learn More</a> |
-              <a href="//github.com/hyphacoop/distributed-uncensorable-frontend/" target="_blank">Fork on GitHub</a>
-            </p>
-          </div>
+      <p>Powered by <a href="https://distributed.press" rel="noopener noreferrer">Distributed Press</a></p>
     </footer>
-  </div>
+  </main>
 
-  <script src="./static/js/ethers.umd.min.js"></script>
-  <script src="./static/js/qrcode.min.js"></script>
-  <script src="./script.js" type="module"></script>
-  <script src="./config.js"></script>
-
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <script src="./script.js"></script>
 </body>
 </html>

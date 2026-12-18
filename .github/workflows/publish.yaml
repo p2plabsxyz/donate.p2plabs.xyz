@@ -1,0 +1,50 @@
+name: Publish
+
+# Every push to main checks the addresses and QR codes, then publishes the
+# page to Distributed Press (hyper://, IPFS and BitTorrent). GitHub Pages
+# serves main at donate.p2plabs.xyz on its own.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The job only reads the repository. Publishing uses the Distributed Press
+# token, not the GitHub one.
+permissions:
+  contents: read
+
+# One publish at a time, so an older page never lands on top of a newer one.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned to a commit, so a moved tag cannot change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the addresses and QR codes
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet --require-hashes -r scripts/requirements.txt
+          .venv/bin/python scripts/check.py
+
+      - name: Put only the page's files in site/
+        run: |
+          mkdir site
+          cp -R index.html script.js static site/
+
+      - name: Publish to Distributed Press
+        uses: hyphacoop/actions-distributed-press@e143eed7aad8c6a68e523f7c4742604bf2868176 # v1.3.0
+        with:
+          publish_dir: site
+          dp_url: https://api.distributed.press
+          refresh_token: ${{ secrets.DISTRIBUTED_PRESS_TOKEN }}
+          site_url: donate.p2plabs.xyz
+          deploy_hyper: true
+          deploy_ipfs: true
+          deploy_bittorrent: true
